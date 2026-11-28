@@ -8,13 +8,13 @@
         mode = "system";
         name = "system";
       };
+      prompt = {
+        paste = "full";
+      };
     };
     settings = {
       permission = {
         bash = "ask";
-      };
-      experimental = {
-        disable_paste_summary = true;
       };
     };
   };
