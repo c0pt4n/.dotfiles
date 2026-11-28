@@ -65,6 +65,7 @@
       rofi.enable = false;
       emacs.enable = false;
       neovim.enable = false;
+      opencode.enable = false;
     };
   };
 

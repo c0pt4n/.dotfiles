@@ -3,6 +3,12 @@
   programs.opencode = {
     enable = true;
     enableMcpIntegration = true;
+    cli = {
+      theme = {
+        mode = "system";
+        name = "system";
+      };
+    };
     settings = {
       permission = {
         bash = "ask";
