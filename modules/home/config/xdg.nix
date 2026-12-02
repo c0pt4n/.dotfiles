@@ -3,9 +3,7 @@
   pkgs,
   ...
 }: let
-  cfg = config.xdg.portal;
   homeDir = config.home.homeDirectory;
-  noctaliaBin = "${config.programs.noctalia.package}/bin/noctalia";
 in {
   xdg = {
     enable = true;

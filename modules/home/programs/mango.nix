@@ -11,18 +11,17 @@
     if lib.stringLength color == 6
     then "0x${color}ff"
     else "0x${color}";
-  mmsgBin = "${cfg.package}/bin/mmsg";
-  noctaliaBin = "${config.programs.noctalia.package}/bin/noctalia";
+  noctaliaBin = lib.getExe config.programs.noctalia.package;
   terminalBin =
     if config.home.sessionVariables ? TERMINAL
     then config.home.sessionVariables.TERMINAL
     else if config.xdg.terminal-exec.enable
-    then "${config.xdg.terminal-exec.package}/bin/xdg-terminal-exec"
+    then lib.getExe config.xdg.terminal-exec.package
     else throw "No terminal emulator found";
   zoomerScript = pkgs.writeShellScript "zoomer-script" ''
     set -eu
-    mon="$(${mmsgBin} get last_open_surface | ${pkgs.jq}/bin/jq -r ".monitor")"
-    ${pkgs.woomer}/bin/woomer --monitor "$mon"
+    mon="$(${lib.getExe' cfg.package "mmsg"} get last_open_surface | ${pkgs.jq}/bin/jq -r ".monitor")"
+    ${lib.getExe pkgs.woomer} --monitor "$mon"
   '';
   iniFormat = pkgs.formats.ini {};
 in {
@@ -346,10 +345,10 @@ in {
         ++ lib.optional config.programs.emacs.enable (
           let
             pkg = config.programs.emacs.finalPackage;
-            bin = "${pkg}/bin/emacs";
+            bin = lib.getExe pkg;
             cmd =
               if config.services.emacs.enable
-              then "${pkg}/bin/emacsclient -nca ${bin}"
+              then "${lib.getExe' pkg "emacsclient"} -nca ${bin}"
               else bin;
           in "SUPER,E,spawn,${cmd}"
         )
@@ -359,7 +358,7 @@ in {
             bin = "${pkg}/bin/emacs";
             cmd =
               if config.services.emacs.enable
-              then "${pkg}/bin/emacsclient -e '(thanos/type)'"
+              then "${lib.getExe' pkg "emacsclient"} -e '(thanos/type)'"
               else bin;
           in "SUPER+CTRL,E,spawn,${cmd}"
         );

@@ -6,7 +6,7 @@
 }: let
   name = "Omar Mohamed";
   gpgKey = "FA9069B050A08336";
-  passBin = "${config.programs.password-store.package}/bin/pass";
+  passBin = lib.getExe config.programs.password-store.package;
   gmailFlavor = "gmail.com";
   outlookFlavor = "outlook.office365.com";
   mkEmailAccount = {
@@ -79,7 +79,7 @@
     mu.enable = true;
     msmtp.enable = true;
   };
-  mbsyncBin = "${config.programs.mbsync.package}/bin/mbsync";
+  mbsyncBin = lib.getExe config.programs.mbsync.package;
   mailDirPaths =
     config.accounts.email.accounts
     |> lib.mapAttrsToList (k: v: "'${config.accounts.email.maildirBasePath}/${v.address}'")
