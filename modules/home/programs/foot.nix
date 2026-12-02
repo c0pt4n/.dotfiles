@@ -45,18 +45,17 @@ in {
   };
 
   home.sessionVariables = lib.mkIf cfg.enable {
-    TERMINAL =
+    TERMINAL = let
+      exe = lib.getExe' cfg.package;
+    in
       if cfg.server.enable
-      then "${cfg.package}/bin/footclient"
-      else "${cfg.package}/bin/foot";
+      then exe "footclient"
+      else exe "foot";
   };
 
   xdg.terminal-exec.settings.default = lib.mkIf cfg.enable (
     if cfg.server.enable
-    then [
-      "footclient.desktop"
-      "foot.desktop"
-    ]
+    then ["footclient.desktop" "foot.desktop"]
     else ["foot.desktop"]
   );
 }

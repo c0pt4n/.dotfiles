@@ -5,7 +5,7 @@
   ...
 }: let
   cfg = config.programs.git;
-  gitBin = "${cfg.package}/bin/git";
+  gitBin = lib.getExe cfg.package;
   name = "Omar Mohamed";
   primaryEmail = "omarcoptan9@gmail.com";
   gpgKey = "FA9069B050A08336";
@@ -38,8 +38,8 @@ in {
         "review.lineageos.org".username = "c0pt4n";
       };
       core = {
-        editor = "${config.programs.neovim.package or pkgs.neovim}/bin/nvim";
-        pager = "${config.programs.delta.package or pkgs.delta}/bin/delta";
+        editor = lib.toString config.home.sessionVariables.EDITOR;
+        pager = lib.getExe config.programs.delta.package;
       };
       user = {
         inherit name;

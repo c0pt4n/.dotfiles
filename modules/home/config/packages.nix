@@ -137,10 +137,7 @@
     dig
   ];
 
-  programs.pandoc = {
-    enable = true;
-    package = pkgs.pandoc;
-  };
+  programs.pandoc.enable = true;
 
   home.sessionVariables = {
     DO_NOT_TRACK = "true";

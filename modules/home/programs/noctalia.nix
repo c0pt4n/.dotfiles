@@ -8,9 +8,9 @@
 }: let
   cfg = config.programs.noctalia;
   plugins = cfg.settings.plugins.enabled;
-  ppcBin = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl";
+  ppcBin = lib.getExe' pkgs.power-profiles-daemon "powerprofilesctl";
   passmenuBin = "${config.xdg.binHome}/passmenu";
-  kanshiBin = "${config.services.kanshi.package}/bin/kanshictl";
+  kanshiBin = lib.getExe' config.services.kanshi.package "kanshictl";
   kanshiOutputs =
     config.services.kanshi.settings |> lib.map (e: e.output or null) |> lib.filter (o: o != null);
   kanshiProfiles =
@@ -376,7 +376,7 @@ in {
           tappy_mode = true;
           audio_spectrum = true;
           use_mpris_filter = true;
-          executable_path = "${pkgs.evtest}/bin/evtest";
+          executable_path = lib.getExe pkgs.evtest;
         };
         recorder = {
           type = "noctalia/screen_recorder:recorder";

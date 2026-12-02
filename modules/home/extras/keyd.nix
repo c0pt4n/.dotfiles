@@ -25,10 +25,12 @@
   wayland.windowManager.mango.settings.exec_once =
     lib.mkIf config.wayland.windowManager.mango.enable
     [
-      "${pkgs.keyd}/bin/keyd-application-mapper"
+      lib.getExe'
+      pkgs.keyd
+      "keyd-application-mapper"
     ];
 
   wayland.windowManager.niri.extraConfig = lib.mkIf config.wayland.windowManager.niri.enable ''
-    spawn-at-startup "${pkgs.keyd}/bin/keyd-application-mapper"
+    spawn-at-startup "${lib.getExe' pkgs.keyd "keyd-application-mapper"}"
   '';
 }
