@@ -184,4 +184,4 @@
   (require 'config/pdf)
   (require 'config/pass)
   (require 'config/llms)
-  (require 'config/agentshell))
+  (require 'config/opencode))
