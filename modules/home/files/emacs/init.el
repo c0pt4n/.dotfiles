@@ -69,7 +69,8 @@
 (global-hl-line-mode 1)
 (column-number-mode 1)
 (global-auto-revert-mode 1)
-(set-fringe-mode 10)
+(when (fboundp 'fringe-mode)
+  (set-fringe-mode 10))
 (blink-cursor-mode -1)
 
 (setopt scroll-margin 2
