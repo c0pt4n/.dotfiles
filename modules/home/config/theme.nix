@@ -8,10 +8,12 @@
   ];
 
   home.packages = with pkgs; [
+    dejavu_fonts
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
+    nerd-fonts.symbols-only
   ];
 
   home.pointerCursor.enable = true;
@@ -28,16 +30,16 @@
     imageScalingMode = "stretch";
     fonts = {
       serif = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Serif";
+        package = pkgs.iosevka-bin.override {variant = "Etoile";};
+        name = "Iosevka Etoile";
       };
       sansSerif = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Sans";
+        package = pkgs.iosevka-bin.override {variant = "Aile";};
+        name = "Iosevka Aile";
       };
       monospace = {
-        package = pkgs.nerd-fonts.hack;
-        name = "Hack Nerd Font";
+        package = pkgs.iosevka-bin;
+        name = "Iosevka";
       };
       emoji = {
         package = pkgs.noto-fonts-color-emoji;
