@@ -29,6 +29,12 @@
     image = ../../../assets/wallpaper.png;
     imageScalingMode = "stretch";
     fonts = {
+      sizes = {
+        popups = 11;
+        desktop = 11;
+        terminal = 14;
+        applications = 12;
+      };
       serif = {
         package = pkgs.iosevka-bin.override {variant = "Etoile";};
         name = "Iosevka Etoile";
