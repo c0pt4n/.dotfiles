@@ -3,8 +3,8 @@
 (use-package eglot
   :ensure nil
   :config
-  (add-to-list 'eglot-server-programs '(nix-mode . ("nil")))
-  (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nil")))
+  (add-to-list 'eglot-server-programs '(nix-mode . ("nixd")))
+  (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd")))
   (add-to-list 'eglot-server-programs '(zig-mode . ("zls")))
   (add-to-list 'eglot-server-programs '(zig-ts-mode . ("zls")))
   (add-to-list 'eglot-server-programs '(go-mode . ("gopls")))
