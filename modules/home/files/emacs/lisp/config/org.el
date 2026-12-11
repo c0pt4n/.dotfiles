@@ -79,11 +79,14 @@
 		org-roam-ui-update-on-save t
 		org-roam-ui-open-on-start nil))
 
+(use-package ox-md
+  :ensure nil
+  :after ox
+  :demand t)
+
 (use-package ox-typst
   :ensure (ox-typst :host github :repo "jmpunkt/ox-typst")
-  :commands (org-export-dispatch)
-  :init
-  (with-eval-after-load 'org
-    (add-to-list 'org-export-backends 'typst)))
+  :after ox
+  :demand t)
 
 (provide 'config/org)
