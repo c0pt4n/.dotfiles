@@ -4,12 +4,12 @@
   :ensure nil
   :hook
   (org-mode . display-line-numbers-mode)
+  (org-mode . org-indent-mode)
   :init
   (setq org-directory "~/docs/notes/org")
   :config
   (setq org-edit-src-content-indentation 0
         org-hide-leading-stars           t
-		org-indent-mode                  t
 		org-return-follows-link          t)
   (require 'org-tempo)
   (add-to-list 'org-structure-template-alist '("el" . "src emacs-lisp"))
