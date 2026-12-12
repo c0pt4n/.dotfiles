@@ -39,4 +39,5 @@
 (set-face-attribute 'font-lock-comment-face nil :slant 'italic)
 (set-face-attribute 'font-lock-keyword-face nil :slant 'italic)
 (set-face-attribute 'mouse nil :background "#ffffcc" :inherit 'highlight)
-(set-fontset-font t 'emoji (font-spec :family "emoji") nil 'prepend)
+(when (fboundp 'set-fontset-font)
+  (set-fontset-font t 'emoji (font-spec :family "emoji") nil 'prepend))
