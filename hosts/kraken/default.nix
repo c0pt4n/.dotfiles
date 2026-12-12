@@ -13,6 +13,7 @@ in {
     ./hardware.nix
     ./file-system.nix
     ./boot.nix
+    ./nextdns.nix
     inputs.noctalia-greeter.nixosModules.default
   ];
 
