@@ -2,11 +2,13 @@
   pkgs,
   lib,
   config,
+  inputs,
   osConfig ? {},
   ...
 }: let
   cfg = config.wayland.windowManager.niri;
-  noctaliaBin = "${config.programs.noctalia.package}/bin/noctalia";
+  noctaliaBin = lib.getExe config.programs.noctalia.package;
+  scratchpadBin = lib.getExe inputs.niri-scratchpad-flake.packages.${pkgs.stdenv.hostPlatform.system}.niri-scratchpad;
   terminalBin =
     if config.home.sessionVariables ? TERMINAL
     then config.home.sessionVariables.TERMINAL
@@ -19,7 +21,10 @@
     ${pkgs.woomer}/bin/woomer --monitor "$mon"
   '';
 in {
-  home.packages = lib.mkIf osConfig.programs.niri.enable (with pkgs; [nautilus]);
+  home.packages = lib.mkIf cfg.enable [
+    pkgs.nautilus
+    inputs.niri-scratchpad-flake.packages.${pkgs.stdenv.hostPlatform.system}.niri-scratchpad
+  ];
 
   wayland.windowManager.niri = {
     enable = osConfig.programs.niri.enable;
@@ -158,6 +163,11 @@ in {
               "-ne"
               "(progn (select-frame-set-input-focus (selected-frame)) (dirvish))"
             ];
+          };
+
+          "Mod+P" = {
+            _props.repeat = false;
+            spawn = ["${scratchpadBin}" "-id" "terminal-scratchpad"];
           };
 
           "Mod+Ctrl+B" = {
@@ -481,11 +491,20 @@ in {
             {open-on-workspace = "gaming";}
           ];
         }
+        {
+          window-rule._children = [
+            {match._props.app-id = "terminal-scratchpad";}
+            {open-floating = true;}
+            {open-on-workspace = "scratch";}
+          ];
+        }
         {workspace._args = ["social"];}
         {workspace._args = ["web"];}
         {workspace._args = ["dev"];}
         {workspace._args = ["gaming"];}
+        {workspace._args = ["scratch"];}
       ];
+      spawn-at-startup._args = [ (lib.getExe' pkgs.foot "foot") "--app-id=terminal-scratchpad" ];
     };
   };
 
