@@ -106,7 +106,6 @@
     shfmt
     bash-language-server
     pnpm
-    nil
     pre-commit
 
     # security
