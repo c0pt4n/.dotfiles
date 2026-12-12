@@ -6,6 +6,7 @@
     ./locale.nix
     ./packages.nix
     ./services.nix
+    ./sops.nix
     ./users.nix
     ./virtualisation.nix
   ];
