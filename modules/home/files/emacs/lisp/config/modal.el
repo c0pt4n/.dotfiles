@@ -159,6 +159,7 @@
     "o T"   '(ghostel :wk "Terminal")
     "o d"   '(dirvish :wk "Dirvish")
     "o p"   '(pass :wk "Pass")
+    "o f"   '(elfeed :wk "Elfeed")
     "K"     '(consult-yank-from-kill-ring :wk "Yank")
     "C"     '(org-capture :wk "Org Capture")
     "n r i" '(org-roam-capture :wk "Org Roam Capture")

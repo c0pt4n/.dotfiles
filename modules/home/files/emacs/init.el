@@ -171,6 +171,7 @@
 (require 'config/git)
 (require 'config/lsp)
 (require 'config/treesitter)
+(require 'config/feed)
 (require 'config/format)
 (require 'config/snippets)
 (require 'config/persist)
