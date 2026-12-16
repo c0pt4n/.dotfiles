@@ -75,11 +75,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795692593,
-        "narHash": "sha256-Dut+8ATg6keCsNTHrLIIoHyybxhTVCxCr46EpRCdIck=",
+        "lastModified": 1797427308,
+        "narHash": "sha256-robS9V4Fog7U2ZBqm7VAco95uWXq0JzJnVkrVQg9z6s=",
         "owner": "c0pt4n",
         "repo": "Burpsuite-Professional",
-        "rev": "8a990635ac6a82b0071df58ab60b371c9f037809",
+        "rev": "f9ef02a3de8107a92fd37f07614f81f67b42ae4a",
         "type": "github"
       },
       "original": {
