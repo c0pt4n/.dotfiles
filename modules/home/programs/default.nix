@@ -19,6 +19,7 @@
     ./fuzzel.nix
     ./fzf.nix
     ./gh.nix
+    ./ghostty.nix
     ./git.nix
     ./gpg-agent.nix
     ./gpg.nix

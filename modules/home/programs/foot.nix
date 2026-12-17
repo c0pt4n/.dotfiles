@@ -29,6 +29,8 @@ in {
         pipe-command-output = "[wl-copy] Control+Shift+c";
       };
       search-bindings = {
+        find-next = "Control+n";
+        find-prev = "Control+p";
         clipboard-paste = "Control+Shift+p";
         scrollback-up-line = "Control+Shift+k";
         scrollback-down-line = "Control+Shift+j";
@@ -44,14 +46,11 @@ in {
     };
   };
 
-  home.sessionVariables = lib.mkIf cfg.enable {
-    TERMINAL = let
-      exe = lib.getExe' cfg.package;
-    in
-      if cfg.server.enable
-      then exe "footclient"
-      else exe "foot";
-  };
+  home.sessionVariables.TERMINAL = lib.mkDefault (
+    if cfg.server.enable
+    then lib.getExe' cfg.package "footclient"
+    else lib.getExe' cfg.package "foot"
+  );
 
   xdg.terminal-exec.settings.default = lib.mkIf cfg.enable (
     if cfg.server.enable
