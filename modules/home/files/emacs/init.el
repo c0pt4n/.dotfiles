@@ -64,9 +64,9 @@
 
 (add-hook 'prog-mode-hook (lambda () (setq show-trailing-whitespace t)))
 
+;; (global-hl-line-mode 1)
 (electric-pair-mode 1)
 (save-place-mode 1)
-(global-hl-line-mode 1)
 (column-number-mode 1)
 (global-auto-revert-mode 1)
 (when (fboundp 'fringe-mode)
