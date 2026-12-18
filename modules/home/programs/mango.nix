@@ -12,12 +12,7 @@
     then "0x${color}ff"
     else "0x${color}";
   noctaliaBin = lib.getExe config.programs.noctalia.package;
-  terminalBin =
-    if config.home.sessionVariables ? TERMINAL
-    then config.home.sessionVariables.TERMINAL
-    else if config.xdg.terminal-exec.enable
-    then lib.getExe config.xdg.terminal-exec.package
-    else throw "No terminal emulator found";
+  terminalBin = lib.getExe config.xdg.terminal-exec.package;
   zoomerScript = pkgs.writeShellScript "zoomer-script" ''
     set -eu
     mon="$(${lib.getExe' cfg.package "mmsg"} get last_open_surface | ${pkgs.jq}/bin/jq -r ".monitor")"
@@ -265,7 +260,7 @@ in {
           "SUPER+CTRL,P,minimized"
           "SUPER+ALT,P,restore_minimized"
           "SUPER+SHIFT,P,toggle_scratchpad"
-          "SUPER,P,toggle_named_scratchpad,terminal-scratchpad,none,${terminalBin} --app-id=terminal-scratchpad"
+          "SUPER,P,toggle_named_scratchpad,terminal.scratchpad,none,${terminalBin} --app-id=terminal.scratchpad"
 
           # scroller layout
           "SUPER+SHIFT,S,set_proportion,1.0"
@@ -389,8 +384,7 @@ in {
       window_rule = [
         "is_term:1,app_id:foot"
         "is_term:1,app_id:footclient"
-        "is_term:1,is_named_scratchpad:1,width:840,height:560,app_id:terminal-scratchpad"
-        "is_term:1,is_floating:1,width:840,height:560,app_id:terminal-floating"
+        "is_term:1,is_named_scratchpad:1,width:840,height:560,app_id:terminal.scratchpad"
         "is_floating:1,title:emacs-float"
         "is_floating:1,title:Picture-in-Picture"
         "is_floating:1,app_id:scrcpy"
