@@ -7,6 +7,7 @@
   :custom
   (dired-listing-switches "-lAh --group-directories-first --no-group")
   (dired-recursive-copies 'always)
+  (dired-create-destination-dirs 'always)
   (dired-dwim-target t)
   (dired-clean-confirm-killing-deleted-buffers nil)
   (dired-kill-when-opening-new-dired-buffer t)
