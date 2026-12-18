@@ -21,7 +21,8 @@
   (add-hook 'dirvish-special-preview-mode-hook
             (lambda () (setq-local show-trailing-whitespace nil)))
   :custom
-  (dirvish-attributes '(nerd-icons subtree-state file-size))
+  (dirvish-attributes '(nerd-icons subtree-state vc-state file-size git-msg))
+  (dirvish-subtree-state-style 'nerd)
   (dirvish-use-mode-line nil)
   (dirvish-use-header-line t)
   (dirvish-header-line-format '(:left (path) :right (free-space)))
