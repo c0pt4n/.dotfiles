@@ -1,7 +1,6 @@
 ;;; -*- lexical-binding: t; -*-
 
 (use-package magit-section)
-(elpaca-wait)
 
 (use-package magit
   :hook (git-commit-mode . evil-insert-state)

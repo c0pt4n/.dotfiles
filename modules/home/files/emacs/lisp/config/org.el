@@ -85,7 +85,7 @@
   :demand t)
 
 (use-package ox-typst
-  :ensure (ox-typst :host github :repo "jmpunkt/ox-typst")
+  :vc (:url "https://github.com/jmpunkt/ox-typst" :rev :newest)
   :after ox
   :demand t)
 
