@@ -9,11 +9,9 @@ in {
     enable = true;
     systemd.enable = true;
     settings = {
-      gtk-single-instance = true;
-      window-inherit-font-size = true;
       cursor-style = "block";
       cursor-style-blink = false;
-      shell-integration-features = "no-cursor";
+      shell-integration-features = "no-cursor,ssh-env,ssh-terminfo";
       keybind = [
         "ctrl+shift+enter=new_window"
         "ctrl+shift+y=copy_to_clipboard"
