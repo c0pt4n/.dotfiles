@@ -203,9 +203,6 @@
   (undo-fu-allow-undo-in-region nil))
 
 (use-package undo-fu-session
-  :custom
-  (undo-fu-session-directory
-   (expand-file-name "undo-fu-session" user-emacs-directory))
   :config
   (undo-fu-session-global-mode 1))
 

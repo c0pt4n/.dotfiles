@@ -85,7 +85,7 @@
 (use-package no-littering
   :demand t
   :init
-  (setopt no-littering-etc-directory (expand-file-name "etc/" user-emacs-directory)
+  (setopt no-littering-etc-directory (expand-file-name "config/" user-emacs-directory)
           no-littering-var-directory "~/.local/share/emacs/"))
 
 (use-package which-key
