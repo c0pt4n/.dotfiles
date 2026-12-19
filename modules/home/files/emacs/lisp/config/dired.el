@@ -2,8 +2,6 @@
 
 (use-package dired
   :ensure nil
-  :hook
-  (dired-mode . auto-revert-mode)
   :custom
   (dired-listing-switches "-lAh --group-directories-first --no-group")
   (dired-recursive-copies 'always)
@@ -11,9 +9,7 @@
   (dired-dwim-target t)
   (dired-clean-confirm-killing-deleted-buffers nil)
   (dired-kill-when-opening-new-dired-buffer t)
-  (global-auto-revert-non-file-buffers t)
-  (dired-auto-revert-buffer t)
-  (auto-revert-verbose nil))
+  (dired-auto-revert-buffer t))
 
 (use-package dirvish
   :init

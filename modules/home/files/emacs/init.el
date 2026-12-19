@@ -43,6 +43,8 @@
 (save-place-mode 1)
 (column-number-mode 1)
 (global-auto-revert-mode 1)
+(setopt global-auto-revert-non-file-buffers t
+        auto-revert-verbose nil)
 (when (fboundp 'fringe-mode)
   (set-fringe-mode 10))
 (blink-cursor-mode -1)
