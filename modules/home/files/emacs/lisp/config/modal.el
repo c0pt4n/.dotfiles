@@ -203,6 +203,7 @@
   (undo-fu-allow-undo-in-region nil))
 
 (use-package undo-fu-session
+  :demand t
   :config
   (undo-fu-session-global-mode 1))
 
