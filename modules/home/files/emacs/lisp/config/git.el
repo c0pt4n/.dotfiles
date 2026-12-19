@@ -1,7 +1,5 @@
 ;;; -*- lexical-binding: t; -*-
 
-(use-package magit-section)
-
 (use-package magit
   :hook (git-commit-mode . evil-insert-state)
   :config

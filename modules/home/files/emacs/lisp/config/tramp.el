@@ -24,10 +24,6 @@
         (apply orig-fn args)))
     (advice-add 'project-try-vc :around #'my/tramp-disable-project-vc)))
 
-(use-package autorevert
-  :ensure nil
-  :custom (auto-revert-remote-files nil))
-
 (use-package auth-source
   :ensure nil
   :custom (auth-source-save-behavior nil))
