@@ -3,17 +3,6 @@
 (use-package treesit
   :ensure nil
   :init
-  (setq major-mode-remap-alist
-        '((c-mode          . c-ts-mode)
-          (go-mode         . go-ts-mode)
-          (sh-mode         . bash-ts-mode)
-          (html-mode       . html-ts-mode)
-          (json-mode       . json-ts-mode)
-          (python-mode     . python-ts-mode)
-          (yaml-mode       . yaml-ts-mode)
-          (javascript-mode . js-ts-mode)
-          (dockerfile-mode . dockerfile-ts-mode)
-          (nix-mode        . nix-ts-mode)))
   (setopt treesit-language-source-alist
           '((c           "https://github.com/tree-sitter/tree-sitter-c")
             (go          "https://github.com/tree-sitter/tree-sitter-go")
@@ -31,19 +20,12 @@
             (css         "https://github.com/tree-sitter/tree-sitter-css")
             (dockerfile  "https://github.com/camdencheek/tree-sitter-dockerfile")
             (nix          "https://github.com/nix-community/tree-sitter-nix")))
-  (dolist (entry '(("\\.go\\'"     . go-ts-mode)
-                   ("go\\.mod\\'"  . go-mod-ts-mode)
-                   ("go\\.sum\\'"  . go-mod-ts-mode)
-                   ("\\.c\\'"      . c-ts-mode)
-                   ("\\.h\\'"      . c-ts-mode)
-                   ("[Dd]ockerfile\\'" . dockerfile-ts-mode)))
+  (dolist (entry '(("\\.h\\'"      . c-ts-mode)
+                   ("go\\.sum\\'"  . go-mod-ts-mode)))
     (add-to-list 'auto-mode-alist entry)))
 
-(dolist (lang (mapcar #'car treesit-language-source-alist))
-  (unless (treesit-language-available-p lang)
-    (treesit-install-language-grammar lang)))
-
 (use-package treesit-auto
+  :demand t
   :custom (treesit-auto-install 'prompt)
   :config
   (treesit-auto-add-to-auto-mode-alist 'all)
