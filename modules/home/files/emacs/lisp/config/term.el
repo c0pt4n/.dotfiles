@@ -1,55 +1,85 @@
 ;;; -*- lexical-binding: t; -*-
 
-(use-package vterm
-  :hook
-  ((vterm-mode . (lambda ()
-                   (setq-local confirm-kill-processes nil
-                               mode-line-format nil))))
-  :init
-  (setq vterm-timer-delay 0.05
-		vterm-max-scrollback 5000)
-  :config
-  (setq vterm-buffer-name-string "vterm %s"))
-
 (use-package ghostel
-  :bind (("C-x m" . ghostel)
-         :map ghostel-semi-char-mode-map
-         ("C-s"  . consult-line)
-         ("C-k"  . my/ghostel-send-C-k-and-kill)
-         ("M-p" . (lambda () (interactive) (ghostel-send-key "p" "ctrl")))
-         ("M-n" . (lambda () (interactive) (ghostel-send-key "n" "ctrl")))
-         :map project-prefix-map
-         ("m" . ghostel-project)
-         ("M" . ghostel-project-list-buffers))
+  :bind (:map ghostel-semi-char-mode-map
+              ("C-s" . consult-line)
+              ("M-p" . (lambda () (interactive) (ghostel-send-key "p" "ctrl")))
+              ("M-n" . (lambda () (interactive) (ghostel-send-key "n" "ctrl"))))
+  :hook
+  ((ghostel-mode . (lambda ()
+                     (setq-local ghostel-query-before-killing nil
+                                 confirm-kill-processes nil
+                                 mode-line-format nil))))
+  :init
+  (setopt ghostel-timer-delay 0.05)
   :config
-  (defun my/ghostel-send-C-k-and-kill ()
-    "Send `C-k' to ghostel. Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
-    (interactive)
-    (kill-ring-save (point) (line-end-position))
-    (ghostel-send-key "k" "ctrl"))
+  (add-to-list 'ghostel-eval-cmds '("magit-status-setup-buffer" magit-status-setup-buffer)))
+
+(use-package ghostel-project
+  :ensure nil
+  :after ghostel
+  :config
   (add-to-list 'project-switch-commands '(ghostel-project "Ghostel") t)
   (add-to-list 'project-switch-commands '(ghostel-project-list-buffers "Ghostel buffers") t)
-  (add-to-list 'ghostel-eval-cmds '("magit-status-setup-buffer" magit-status-setup-buffer)))
+  ;; Let `project-kill-buffers' (C-x p k) kill the project's terminals too.
+  (add-to-list 'project-kill-buffer-conditions '(derived-mode . ghostel-mode)))
+
+(use-package ghostel-compile
+  :ensure nil
+  :after ghostel
+  :hook (after-init . ghostel-compile-global-mode))
+
+(use-package consult-ghostel
+  :after (ghostel consult)
+  :hook (after-init . consult-ghostel-mode)
+  :bind (("C-x m" . consult-ghostel)
+         :map project-prefix-map
+         ("m" . consult-ghostel-project)
+         :map ghostel-semi-char-mode-map
+         ("C-c h" . consult-ghostel-history)))
 
 (use-package evil-ghostel
   :after (ghostel evil)
   :hook (ghostel-mode . evil-ghostel-mode))
 
-(dolist (hook '(ghostel-mode-hook vterm-mode-hook term-mode-hook eshell-mode-hook))
+(dolist (hook '(ghostel-mode-hook term-mode-hook eshell-mode-hook))
   (add-hook hook (lambda () (setq-local show-trailing-whitespace nil))))
 
+(defvar-local my/term-scratch-key nil
+  "Identity of the project or directory this terminal belongs to.")
+
+(defun my/term-scratch--buffer (key)
+  "Return the scratch terminal buffer belonging to KEY, or nil.
+A terminal whose process has exited is killed rather than returned."
+  (when-let* ((buf (seq-find (lambda (b)
+                               (and (eq (buffer-local-value 'major-mode b) 'ghostel-mode)
+                                    (equal (buffer-local-value 'my/term-scratch-key b) key)))
+                             (buffer-list))))
+    ;; Local ghostel buffers use a native PTY and may have no Emacs process,
+    ;; so only treat a buffer as dead when it has a process that is not live.
+    (let ((proc (get-buffer-process buf)))
+      (if (or (null proc) (process-live-p proc))
+          buf
+        (kill-buffer buf)
+        nil))))
+
 (defun term-scratch ()
-  "Toggle a dedicated ghostel terminal in a bottom side window."
+  "Toggle a dedicated ghostel terminal for this project in a bottom side window.
+Outside a project, one terminal per `default-directory'."
   (interactive)
   (require 'ghostel)
   (require 'project)
-  (let* ((name "*scratch-terminal*")
+  (let* ((proj  (project-current))
+         (root  (if proj (project-root proj) default-directory))
+         (key   (abbreviate-file-name (directory-file-name root)))
+         (label (if proj (project-name proj) key))
+         (name  (format "*scratch-terminal: %s*" label))
          (action '((display-buffer-reuse-window display-buffer-in-side-window)
                    (side . bottom)
                    (slot . 0)
                    (window-height . 0.3)
                    (window-parameters . ((no-delete-other-windows . t)))))
-         (buf (get-buffer name))
+         (buf (my/term-scratch--buffer key))
          (win (and buf (get-buffer-window buf))))
     (cond
      ((eq win (selected-window)) (delete-window win))
@@ -58,13 +88,11 @@
          (display-buffer
           (or buf
               (save-window-excursion
-                (let ((default-directory
-                       (if-let* ((proj (project-current)))
-                           (project-root proj)
-                         default-directory))
+                ;; `ghostel' names the new buffer from `ghostel-buffer-name'.
+                (let ((default-directory root)
                       (ghostel-buffer-name name))
                   (ghostel))
-                (rename-buffer name)
+                (setq-local my/term-scratch-key key)
                 (current-buffer)))
           action))))))
 
