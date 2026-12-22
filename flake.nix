@@ -39,9 +39,9 @@
       url = "github:c0pt4n/Burpsuite-Professional";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    elyprismlauncher = {
-      url = "github:ElyPrismLauncher/Launcher?ref=release-11.x";
-      # inputs.nixpkgs.follows = "nixpkgs";
+    freesmlauncher = {
+      url = "github:FreesmTeam/FreesmLauncher";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

@@ -9,13 +9,13 @@
     ./delta.nix
     ./documentation.nix
     ./disk.nix
-    ./elyprismlauncher.nix
     ./emacs.nix
     ./email.nix
     ./fastfetch.nix
     ./fd.nix
     ./firefox.nix
     ./foot.nix
+    ./freesmlauncher.nix
     ./fuzzel.nix
     ./fzf.nix
     ./gh.nix
