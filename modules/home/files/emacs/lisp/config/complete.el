@@ -79,6 +79,7 @@
     (keymap-set evil-insert-state-map "C-SPC" 'completion-at-point)))
 
 (use-package cape
+  :demand t
   :config
   (setopt cape-dabbrev-check-other-buffers nil)
   (add-hook 'completion-at-point-functions #'cape-history 10)
