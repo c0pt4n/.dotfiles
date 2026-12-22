@@ -91,6 +91,7 @@
 
 (use-package which-key
   :ensure nil
+  :defer 0
   :diminish which-key-mode
   :custom
   (which-key-idle-delay 0.3)
@@ -119,9 +120,9 @@
 
 (use-package recentf
   :ensure nil
-  :init
-  (recentf-mode 1)
+  :demand t
   :config
+  (recentf-mode 1)
   (setq recentf-max-menu-items 25
 		recentf-max-saved-items 100)
   (dolist (path '("\\.git/" "/tmp/" "/nix/store/" "\\.gpg/"))
@@ -132,9 +133,9 @@
 
 (use-package savehist
   :ensure nil
-  :init
-  (savehist-mode 1)
+  :demand t
   :config
+  (savehist-mode 1)
   (setq history-length 1000
 		history-delete-duplicates t
 		savehist-save-minibuffer-history t)

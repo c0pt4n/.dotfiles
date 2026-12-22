@@ -44,12 +44,15 @@
 
 (use-package org-download
   :after org
-  :hook ((org-mode . org-download-enable)
-		 (dired-mode    . org-download-enable))
+  :hook ((dired-mode . org-download-enable))
   :config
   (setq-default org-download-image-dir (expand-file-name "attachments" org-directory))
   (setq org-download-heading-lvl nil
         org-download-timestamp "%Y%m%d-%H%M%S_"))
+
+;; The :hook above sits inside :after org, so it does not run until org
+;; loads.  Dired integration has to be in place at init.
+(add-hook 'dired-mode-hook #'org-download-enable)
 
 (use-package org-roam
   :after org

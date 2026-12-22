@@ -12,11 +12,7 @@
   (dired-auto-revert-buffer t))
 
 (use-package dirvish
-  :init
-  (dirvish-override-dired-mode)
-  :config
-  (add-hook 'dirvish-special-preview-mode-hook
-            (lambda () (setq-local show-trailing-whitespace nil)))
+  :demand t
   :custom
   (dirvish-attributes '(nerd-icons subtree-state vc-state file-size git-msg))
   (dirvish-subtree-state-style 'nerd)
@@ -25,6 +21,10 @@
   (dirvish-header-line-format '(:left (path) :right (free-space)))
   (dirvish-hide-details '(dirvish))
   (dirvish-reuse-session nil)
-  (dirvish-preview-dispatchers '(image gif video audio epub archive pdf)))
+  (dirvish-preview-dispatchers '(image gif video audio epub archive pdf))
+  :config
+  (dirvish-override-dired-mode 1)
+  (add-hook 'dirvish-special-preview-mode-hook
+            (lambda () (setq-local show-trailing-whitespace nil))))
 
 (provide 'config/dired)

@@ -25,8 +25,8 @@
         ("C-h" . #'evil-delete-backward-char-and-join)))
 
 (use-package evil-collection
-  :demand t
   :after evil
+  :demand t
   :custom
   (evil-collection-want-unimpaired-p t)
   :config
@@ -34,11 +34,13 @@
 
 (use-package evil-surround
   :after evil
+  :demand t
   :config
   (global-evil-surround-mode 1))
 
 (use-package evil-lion
   :after evil
+  :demand t
   :config
   (evil-lion-mode))
 

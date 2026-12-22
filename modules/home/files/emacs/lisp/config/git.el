@@ -11,10 +11,11 @@
   (define-key magit-diff-mode-map (kbd "SPC") nil))
 
 (use-package git-gutter
-  :init
-  (global-git-gutter-mode 1)
+  :demand t
   :custom
-  (git-gutter:update-interval 0.5))
+  (git-gutter:update-interval 0.5)
+  :config
+  (global-git-gutter-mode 1))
 
 (use-package git-gutter-fringe
   :after git-gutter
