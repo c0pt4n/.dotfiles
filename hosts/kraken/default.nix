@@ -115,7 +115,7 @@ in {
 
   programs.dconf.enable = true;
 
-  programs.mango.enable = false;
+  programs.mango.enable = true;
 
   programs.niri.enable = true;
 
@@ -138,7 +138,7 @@ in {
     enable = cfg.enable;
     greeter-args = "";
     settings = {
-      session.default = "niri";
+      session.default = "mango";
       keyboard.layout = "us";
       idle.timeout = 600;
       appearance.hide_logo = true;
