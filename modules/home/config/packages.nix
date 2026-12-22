@@ -101,6 +101,7 @@
     dive
     delve
     typst
+    qpdf
     uv
     usql
     shfmt
