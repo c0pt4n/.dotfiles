@@ -13,13 +13,6 @@
   (python-indent-guess-indent-offset nil)
   (python-indent-offset 4))
 
-(use-package markdown-mode
-  :mode (("\\.md\\'" . markdown-mode)
-         ("\\.markdown\\'" . markdown-mode)
-         ("README\\.md\\'" . gfm-mode)))
-
-(use-package nix-mode)
-
 (use-package ediff
   :ensure nil
   :config

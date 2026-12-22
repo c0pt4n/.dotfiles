@@ -16,6 +16,6 @@
   :custom
   (persp-mode-prefix-key (kbd "C-c C-p"))
   :init
-  (persp-mode))
+  (persp-mode 1))
 
 (provide 'config/persist)

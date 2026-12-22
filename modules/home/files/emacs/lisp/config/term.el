@@ -31,6 +31,7 @@
   :hook (after-init . ghostel-compile-global-mode))
 
 (use-package consult-ghostel
+  :if (locate-library "consult-ghostel")
   :hook (after-init . consult-ghostel-mode)
   :bind (("C-x m" . consult-ghostel)
          :map project-prefix-map

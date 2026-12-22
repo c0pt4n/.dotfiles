@@ -12,7 +12,7 @@
         use-package-expand-minimally t)
 
 (require 'package)
-(setopt package-archives '(("melpa"   . "https://melpa.org/packages/")
+(setopt package-archives '(("melpa"  . "https://melpa.org/packages/")
                            ("elpa"   . "https://elpa.gnu.org/packages/")
                            ("nongnu" . "https://elpa.nongnu.org/nongnu/")))
 (setopt package-archive-priorities '(("melpa" . 10)
@@ -26,7 +26,7 @@
   (package-install 'use-package))
 (require 'use-package)
 
-(setq custom-file (expand-file-name "etc/custom.el" user-emacs-directory))
+(setq custom-file (expand-file-name "config/custom.el" user-emacs-directory))
 (when (file-exists-p custom-file)
   (load custom-file))
 
@@ -43,8 +43,6 @@
 (save-place-mode 1)
 (column-number-mode 1)
 (global-auto-revert-mode 1)
-(setopt global-auto-revert-non-file-buffers t
-        auto-revert-verbose nil)
 (when (fboundp 'fringe-mode)
   (set-fringe-mode 10))
 (blink-cursor-mode -1)
@@ -74,6 +72,7 @@
                               (region-end))))
 
 (use-package gcmh
+  :hook (after-init . gcmh-mode)
   :init
   (setopt native-comp-jit-compilation t
           gc-cons-threshold (* 10 1024 1024)
@@ -92,10 +91,23 @@
 
 (use-package which-key
   :ensure nil
-  :demand t
+  :diminish which-key-mode
+  :custom
+  (which-key-idle-delay 0.3)
   :config
-  (setopt which-key-idle-delay 0.3)
   (which-key-mode 1))
+
+(use-package autorevert
+  :ensure nil
+  :custom
+  (auto-revert-verbose nil)
+  (auto-revert-remote-files nil)
+  (global-auto-revert-non-file-buffers t))
+
+(use-package auth-source
+  :ensure nil
+  :custom
+  (auth-source-save-behavior nil))
 
 (use-package winner
   :ensure nil
