@@ -40,4 +40,10 @@
                     gemini-flash-latest)))
   (setq gptel-model 'gemini-3-flash-preview))
 
+(use-package eca
+  :hook (prog-mode . eca-completion-mode)
+  :bind (("M-\\" . eca-complete)
+         :map eca-completion-map
+         ("C-\\" . eca-completion-accept)))
+
 (provide 'config/llms)
