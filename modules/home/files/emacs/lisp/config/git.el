@@ -2,13 +2,27 @@
 
 (use-package magit
   :hook (git-commit-mode . evil-insert-state)
-  :config
-  (setq magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1
-        magit-bury-buffer-function #'magit-restore-window-configuration)
-  (define-key magit-status-mode-map (kbd "p") #'magit-push)
-  (define-key magit-status-mode-map (kbd "SPC") nil)
-  (define-key magit-log-mode-map (kbd "SPC") nil)
-  (define-key magit-diff-mode-map (kbd "SPC") nil))
+  :commands (magit-status
+             magit-git-current-branch
+             magit-display-buffer-fullframe-status-v1
+             magit-restore-window-configuration
+             magit-push)
+  :bind (:map magit-status-mode-map
+              ("p" . magit-push)
+              ("SPC" . nil)
+              :map magit-log-mode-map
+              ("SPC" . nil)
+              :map magit-diff-mode-map
+              ("SPC" . nil))
+  :custom
+  (magit-diff-refine-hunk 'all)
+  (magit-diff-refine-ignore-whitespace t)
+  (magit-display-buffer-function #'magit-display-buffer-fullframe-status-v1)
+  (magit-bury-buffer-function #'magit-restore-window-configuration))
+
+(use-package forge
+  :after magit
+  :demand t)
 
 (use-package git-gutter
   :demand t
