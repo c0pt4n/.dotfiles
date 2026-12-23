@@ -147,7 +147,7 @@
     "r"     '(:ignore t :wk "Reload")
     "r c"   '((lambda () (interactive) (load-file user-init-file) (message "config reloaded")) :wk "Reload Config")
     "m"     '(:ignore t :wk "EMMS")
-    "m u"   '(oceanic/update-emms-from-mpd :wk "Update EMMS")
+    "m u"   '(my/update-emms-from-mpd :wk "Update EMMS")
     "m d"   '(emms-add-directory-tree :wk "EMMS add directory")
     "m o"   '(emms-browser :wk "EMMS Browser")
     "m p"   '(emms-playlist-mode-go :wk "EMMS Playlist")
