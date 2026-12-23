@@ -41,6 +41,7 @@
   (setq gptel-model 'gemini-3-flash-preview))
 
 (use-package eca
+  :vc (:url "https://github.com/editor-code-assistant/eca-emacs" :rev :newest)
   :hook (prog-mode . eca-completion-mode)
   :bind (("M-\\" . eca-complete)
          :map eca-completion-map
