@@ -108,7 +108,7 @@
 (use-package auth-source
   :ensure nil
   :custom
-  (auth-source-save-behavior nil))
+  (auth-sources '("~/.authinfo.gpg")))
 
 (use-package winner
   :ensure nil
