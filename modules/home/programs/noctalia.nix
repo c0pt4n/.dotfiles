@@ -12,8 +12,12 @@ let
   ppcBin = lib.getExe' pkgs.power-profiles-daemon "powerprofilesctl";
   passmenuBin = "${config.xdg.binHome}/passmenu";
   kanshiBin = lib.getExe' config.services.kanshi.package "kanshictl";
-  kanshiOutputs =
-    config.services.kanshi.settings |> lib.map (e: e.output or null) |> lib.filter (o: o != null);
+  kanshiOutputs = lib.listToAttrs (
+    config.services.kanshi.settings
+    |> lib.map (e: e.output or null)
+    |> lib.filter (o: o != null)
+    |> lib.map (o: lib.nameValuePair o.criteria o)
+  );
   kanshiProfiles =
     config.services.kanshi.settings
     |> lib.map (e: e.profile.name or null)
@@ -317,14 +321,53 @@ in
           visible = true;
         };
         widget =
-          let
-            topMargin = 72.0;
-            bottomMargin = 80.0;
-            stack = [
+          kanshiOutputs
+          |> lib.concatMapAttrs (
+            output:
+            {
+              mode,
+              scale ? 1.0,
+              ...
+            }:
+            let
+              size = lib.splitString "x" mode |> lib.map lib.toInt;
+              width = lib.elemAt size 0 / scale;
+              height = lib.elemAt size 1 / scale;
+              stack =
+                margin: toCy: widgets:
+                widgets
+                |>
+                  lib.foldl'
+                    (
+                      acc: widget:
+                      let
+                        start = acc.offset + (widget.gap or 0.0);
+                      in
+                      {
+                        offset = start + widget.box_height;
+                        items = acc.items // {
+                          "${widget.name}@${output}" =
+                            lib.removeAttrs widget [
+                              "name"
+                              "gap"
+                            ]
+                            // {
+                              inherit output;
+                              cx = width / 2.0;
+                              cy = toCy (start + widget.box_height / 2);
+                            };
+                        };
+                      }
+                    )
+                    {
+                      offset = margin;
+                      items = { };
+                    }
+                |> lib.getAttr "items";
+            in
+            stack 72.0 (y: y) [
               {
                 name = "clock-date";
-                place = "top";
-                gap = 0.0;
                 type = "clock";
                 box_width = 300.0;
                 box_height = 40.0;
@@ -336,9 +379,8 @@ in
               }
               {
                 name = "clock-time";
-                place = "top";
-                gap = 6.0;
                 type = "clock";
+                gap = 6.0;
                 box_width = 520.0;
                 box_height = 120.0;
                 settings = {
@@ -347,10 +389,10 @@ in
                   background = false;
                 };
               }
+            ]
+            // stack 80.0 (y: height - y) [
               {
                 name = "login-box";
-                place = "bottom";
-                gap = 0.0;
                 type = "login_box";
                 box_width = 400.0;
                 box_height = 70.0;
@@ -363,61 +405,8 @@ in
                   center_password_text = false;
                 };
               }
-            ];
-            mkWidgetsForOutput =
-              output:
-              let
-                dims = lib.splitString "x" output.mode;
-                physWidth = lib.toInt (lib.elemAt dims 0);
-                physHeight = lib.toInt (lib.elemAt dims 1);
-                scale = output.scale or 1.0;
-                logicalWidth = physWidth / scale;
-                logicalHeight = physHeight / scale;
-                group = place: stack |> lib.filter (w: w.place == place);
-                mk =
-                  w: cy:
-                  lib.nameValuePair "${w.name}@${output.criteria}" (
-                    lib.removeAttrs w [
-                      "name"
-                      "place"
-                      "gap"
-                    ]
-                    // {
-                      output = output.criteria;
-                      cx = logicalWidth / 2.0;
-                      inherit cy;
-                    }
-                  );
-                top =
-                  (group "top")
-                  |>
-                    lib.foldl'
-                      (acc: w: {
-                        y = acc.y + w.gap + w.box_height;
-                        items = acc.items ++ [ (mk w (acc.y + w.gap + w.box_height / 2.0)) ];
-                      })
-                      {
-                        y = topMargin;
-                        items = [ ];
-                      };
-                bottom =
-                  group "bottom"
-                  |> lib.reverseList
-                  |>
-                    lib.foldl'
-                      (acc: w: {
-                        y = acc.y - w.box_height - w.gap;
-                        items = acc.items ++ [ (mk w (acc.y - w.box_height / 2.0)) ];
-                      })
-                      {
-                        y = logicalHeight - bottomMargin;
-                        items = [ ];
-                      };
-                center = group "center" |> lib.map (w: mk w (logicalHeight / 2.0));
-              in
-              lib.listToAttrs (top.items ++ bottom.items ++ center);
-          in
-          kanshiOutputs |> lib.foldl' (acc: output: acc // (mkWidgetsForOutput output)) { };
+            ]
+          );
       };
       plugins = {
         auto_update = "none";
