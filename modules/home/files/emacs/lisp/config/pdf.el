@@ -4,7 +4,7 @@
   :magic ("%PDF" . pdf-view-mode)
   :hook (pdf-view-mode . (lambda ()
                            (pdf-view-midnight-minor-mode 1)
-                           (setq-local mode-line-format nil)))
+                           (hide-mode-line-mode 1)))
   :bind (:map pdf-view-mode-map
               ("j" . pdf-view-next-line-or-next-page)
               ("k" . pdf-view-previous-line-or-previous-page)

@@ -8,8 +8,8 @@
   :hook
   ((ghostel-mode . (lambda ()
                      (setq-local ghostel-query-before-killing nil
-                                 confirm-kill-processes nil
-                                 mode-line-format nil))))
+                                 confirm-kill-processes nil)
+                     (hide-mode-line-mode 1))))
   :init
   (setopt ghostel-timer-delay 0.05)
   :config
