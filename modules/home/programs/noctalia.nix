@@ -145,6 +145,8 @@ in {
         sync_all_monitors = true;
       };
       shell = {
+        readline_shortcuts = true;
+        clipboard_auto_paste = "off";
         polkit_agent = true;
         screen_time_enabled = true;
         shadow.alpha = 0.15;
@@ -195,6 +197,7 @@ in {
           filename_pattern = "screenshot_%Y%m%d-%H%M%S";
         };
         launcher = {
+          auto_paste = "off";
           fetch_exchange_rates = false;
           dmenu.entry = {
             passmenu = lib.mkIf config.programs.password-store.enable {
