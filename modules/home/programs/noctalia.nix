@@ -266,7 +266,7 @@ in {
       bar.default = {
         capsule = true;
         concave_edge_corners = false;
-        font_weight = 700;
+        font_weight = 600;
         margin_ends = 0;
         radius = 0;
         start = [

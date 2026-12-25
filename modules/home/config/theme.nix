@@ -31,10 +31,10 @@
     imageScalingMode = "stretch";
     fonts = {
       sizes = {
+        terminal = 13;
         popups = 11;
         desktop = 11;
-        terminal = 14;
-        applications = 12;
+        applications = 11;
       };
       serif = {
         package = pkgs.iosevka-bin.override {variant = "Etoile";};
