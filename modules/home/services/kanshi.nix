@@ -4,120 +4,77 @@
   ...
 }:
 let
-  outputs =
-    config.services.kanshi.settings |> lib.map (e: e.output or null) |> lib.filter (o: o != null);
-  parsePos =
-    output:
-    let
-      pos = lib.splitString "," (output.position or "0,0");
-    in
-    {
-      x = lib.toInt (lib.elemAt pos 0);
-      y = lib.toInt (lib.elemAt pos 1);
-    };
-  parseDims =
-    output:
-    let
-      dims = lib.splitString "x" (output.mode or "0x0");
-      scale = output.scale or 1.0;
-      width = lib.toInt (lib.elemAt dims 0);
-      height = lib.toInt (lib.elemAt dims 1);
-    in
-    {
-      w = lib.floor (width / scale);
-      h = lib.floor (height / scale);
-    };
-  relativePos =
-    rel: criteria: target:
-    let
-      ref = lib.findFirst (e: e.criteria == criteria) null outputs;
-      refDims = parseDims ref;
-      refPos = parsePos ref;
-      tgtDims = parseDims target;
-      newPos = lib.getAttr rel {
-        right = {
-          x = refPos.x + refDims.w;
-          y = refPos.y;
-        };
-        left = {
-          x = refPos.x - tgtDims.w;
-          y = refPos.y;
-        };
-        top = {
-          x = refPos.x;
-          y = refPos.y - tgtDims.h;
-        };
-        bottom = {
-          x = refPos.x;
-          y = refPos.y + refDims.h;
-        };
+  monitors = {
+    outputs = {
+      "eDP-1" = {
+        mode = "1920x1080";
+        scale = 1.25;
+        position = null;
       };
-    in
-    "${lib.toString newPos.x},${lib.toString newPos.y}";
-  hdmiOutput = {
-    criteria = "HDMI-A-1";
-    mode = "1280x1024";
-    scale = 1.0;
+      "HDMI-A-1" = {
+        mode = "1280x1024";
+        scale = 1.0;
+        position = "eDP-1";
+      };
+    };
+    profiles = {
+      laptop."eDP-1" = "enable";
+      monitor = {
+        "eDP-1" = "enable";
+        "HDMI-A-1" = "enable";
+      };
+      monitor-only = {
+        "eDP-1" = "disable";
+        "HDMI-A-1" = "enable";
+      };
+    };
   };
+
+  positionOf =
+    criteria:
+    let
+      output = monitors.outputs.${criteria};
+      left = output.position;
+    in
+    if left == null then
+      "0,0"
+    else if lib.hasInfix "," left then
+      left
+    else
+      let
+        base = positionOf left |> lib.splitString ",";
+        baseX = lib.elemAt base 0 |> lib.toInt;
+        baseWidth = lib.elemAt (monitors.outputs.${left}.mode |> lib.splitString "x") 0 |> lib.toInt;
+        x = baseX + lib.floor (baseWidth / monitors.outputs.${left}.scale);
+      in
+      "${lib.toString x},${lib.last base}";
+
+  outputs =
+    monitors.outputs
+    |> lib.mapAttrsToList (
+      criteria: spec: {
+        output = {
+          inherit criteria;
+          inherit (spec) mode scale;
+          position = positionOf criteria;
+        };
+      }
+    );
+
+  profiles =
+    monitors.profiles
+    |> lib.mapAttrsToList (
+      name: members: {
+        profile = {
+          inherit name;
+          outputs = members |> lib.mapAttrsToList (criteria: status: { inherit criteria status; });
+        };
+      }
+    );
 in
 {
   services.kanshi = {
-    enable = true;
-    settings = [
-      {
-        output = {
-          criteria = "eDP-1";
-          mode = "1920x1080";
-          position = "0,0";
-          scale = 1.25;
-        };
-      }
-      {
-        output = hdmiOutput // {
-          position = relativePos "left" "eDP-1" hdmiOutput;
-        };
-      }
-      {
-        profile = {
-          name = "laptop";
-          outputs = [
-            {
-              criteria = "eDP-1";
-              status = "enable";
-            }
-          ];
-        };
-      }
-      {
-        profile = {
-          name = "monitor";
-          outputs = [
-            {
-              criteria = "eDP-1";
-              status = "enable";
-            }
-            {
-              criteria = "HDMI-A-1";
-              status = "enable";
-            }
-          ];
-        };
-      }
-      {
-        profile = {
-          name = "monitor-only";
-          outputs = [
-            {
-              criteria = "eDP-1";
-              status = "disable";
-            }
-            {
-              criteria = "HDMI-A-1";
-              status = "enable";
-            }
-          ];
-        };
-      }
-    ];
+    enable = monitors.outputs != { } || monitors.profiles != { };
+    settings = outputs ++ profiles;
   };
 }
