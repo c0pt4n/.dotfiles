@@ -31,6 +31,14 @@
   :init
   (setq org-modern-star '("●" "○" "◆" "◇" "▸")))
 
+(use-package org-appear
+  :hook (org-mode . org-appear-mode)
+  :custom
+  (org-appear-autolinks t)
+  (org-appear-autoemphasis t)
+  (org-appear-autosubmarkers t)
+  (org-appear-trigger 'always))
+
 (use-package toc-org
   :after org
   :commands toc-org-enable
