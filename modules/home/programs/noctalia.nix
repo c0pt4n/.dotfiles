@@ -236,34 +236,15 @@ in {
         directory = "${config.xdg.userDirs.pictures}/wallpapers";
       };
       keybinds = {
-        cancel = [
-          "Escape"
-          "Ctrl+c"
-        ];
-        down = [
-          "Down"
-          "Ctrl+j"
-        ];
-        left = [
-          "Left"
-          "Ctrl+h"
-        ];
-        right = [
-          "Right"
-          "Ctrl+l"
-        ];
-        tab_next = [
-          "Tab"
-          "Ctrl+n"
-        ];
-        tab_previous = [
-          "Shift+ISO_Left_Tab"
-          "Ctrl+p"
-        ];
-        up = [
-          "Up"
-          "Ctrl+k"
-        ];
+        up = ["Up" "Ctrl+k"];
+        down = ["Down" "Ctrl+j"];
+        left = ["Left" "Ctrl+h"];
+        right = ["Right" "Ctrl+l"];
+        tab_next = ["Tab" "Ctrl+n"];
+        tab_previous = ["Shift+ISO_Left_Tab" "Ctrl+p"];
+        copy = ["Ctrl+Shift+c"];
+        save = ["Ctrl+Shift+s"];
+        cancel = ["Escape" "Ctrl+c" "Ctrl+g"];
       };
       idle = {
         pre_action_fade_seconds = 10;
