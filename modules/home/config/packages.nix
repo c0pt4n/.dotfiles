@@ -66,7 +66,6 @@
     telegram-desktop
     equibop
     localsend
-    remmina
     freerdp
     rustdesk-flutter
 
