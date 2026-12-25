@@ -19,95 +19,6 @@ let
     |> lib.map (e: e.profile.name or null)
     |> lib.filter (n: n != null)
     |> lib.concatStringsSep "\\n";
-  widgetTemplates = {
-    login-box = {
-      type = "login_box";
-      box_height = 70.0;
-      box_width = 400.0;
-      fx = 0.5;
-      fy = 608.0 / 864.0;
-      settings = {
-        layout = "compact";
-        background_color = "surface_variant";
-        background_opacity = 0.88;
-        background_radius = 12.0;
-        center_password_text = false;
-        input_opacity = 1.0;
-        input_radius = 6.0;
-        show_caps_lock = true;
-        show_keyboard_layout = true;
-        show_login_button = true;
-      };
-    };
-    clock-date = {
-      type = "clock";
-      box_height = 40.0;
-      box_width = 100.0;
-      fx = 0.5;
-      fy = 200.0 / 864.0;
-      settings = {
-        background = false;
-        clock_style = "digital";
-        format = "{:%a, %b %e}";
-        shadow = true;
-      };
-    };
-    clock-time = {
-      type = "clock";
-      box_height = 40.0;
-      box_width = 200.0;
-      fx = 0.5;
-      fy = 240.0 / 864.0;
-      rotation = 0.0;
-      settings = {
-        background = false;
-        clock_style = "digital";
-        format = "{:%H:%M}";
-        shadow = true;
-      };
-    };
-    media-player = {
-      type = "media_player";
-      box_height = 168.0;
-      box_width = 328.0;
-      fx = 0.5;
-      fy = 0.5;
-      rotation = 0.0;
-      settings = {
-        background = true;
-        color = "on_surface";
-        hide_when_no_media = true;
-        layout = "horizontal";
-        shadow = true;
-      };
-    };
-  };
-  mkWidgetsForOutput =
-    output:
-    let
-      dims = lib.splitString "x" output.mode;
-      physWidth = lib.toInt (lib.elemAt dims 0);
-      physHeight = lib.toInt (lib.elemAt dims 1);
-      scale = output.scale or 1.0;
-      logicalWidth = physWidth / scale;
-      logicalHeight = physHeight / scale;
-    in
-    lib.mapAttrs' (
-      name: widget:
-      let
-        widgetDef =
-          lib.removeAttrs widget [
-            "fx"
-            "fy"
-          ]
-          // {
-            output = output.criteria;
-            cx = logicalWidth * widget.fx;
-            cy = logicalHeight * widget.fy;
-          };
-      in
-      lib.nameValuePair "${name}@${output.criteria}" widgetDef
-    ) widgetTemplates;
 in
 {
   imports = [
@@ -394,6 +305,10 @@ in
           type = "oldirtty/color_picker:widget";
         };
       };
+      lockscreen = {
+        blur_intensity = 0.0;
+        tint_intensity = 0.3;
+      };
       lockscreen_widgets = {
         enabled = true;
         grid = {
@@ -401,7 +316,108 @@ in
           major_interval = 4;
           visible = true;
         };
-        widget = lib.foldl' (acc: output: acc // (mkWidgetsForOutput output)) { } kanshiOutputs;
+        widget =
+          let
+            topMargin = 72.0;
+            bottomMargin = 80.0;
+            stack = [
+              {
+                name = "clock-date";
+                place = "top";
+                gap = 0.0;
+                type = "clock";
+                box_width = 300.0;
+                box_height = 40.0;
+                settings = {
+                  format = "{:%A, %B %e}";
+                  shadow = true;
+                  background = false;
+                };
+              }
+              {
+                name = "clock-time";
+                place = "top";
+                gap = 6.0;
+                type = "clock";
+                box_width = 520.0;
+                box_height = 120.0;
+                settings = {
+                  format = "{:%H:%M}";
+                  shadow = true;
+                  background = false;
+                };
+              }
+              {
+                name = "login-box";
+                place = "bottom";
+                gap = 0.0;
+                type = "login_box";
+                box_width = 400.0;
+                box_height = 70.0;
+                settings = {
+                  layout = "compact";
+                  shadow = true;
+                  show_caps_lock = true;
+                  show_login_button = true;
+                  show_keyboard_layout = true;
+                  center_password_text = false;
+                };
+              }
+            ];
+            mkWidgetsForOutput =
+              output:
+              let
+                dims = lib.splitString "x" output.mode;
+                physWidth = lib.toInt (lib.elemAt dims 0);
+                physHeight = lib.toInt (lib.elemAt dims 1);
+                scale = output.scale or 1.0;
+                logicalWidth = physWidth / scale;
+                logicalHeight = physHeight / scale;
+                group = place: stack |> lib.filter (w: w.place == place);
+                mk =
+                  w: cy:
+                  lib.nameValuePair "${w.name}@${output.criteria}" (
+                    lib.removeAttrs w [
+                      "name"
+                      "place"
+                      "gap"
+                    ]
+                    // {
+                      output = output.criteria;
+                      cx = logicalWidth / 2.0;
+                      inherit cy;
+                    }
+                  );
+                top =
+                  (group "top")
+                  |>
+                    lib.foldl'
+                      (acc: w: {
+                        y = acc.y + w.gap + w.box_height;
+                        items = acc.items ++ [ (mk w (acc.y + w.gap + w.box_height / 2.0)) ];
+                      })
+                      {
+                        y = topMargin;
+                        items = [ ];
+                      };
+                bottom =
+                  group "bottom"
+                  |> lib.reverseList
+                  |>
+                    lib.foldl'
+                      (acc: w: {
+                        y = acc.y - w.box_height - w.gap;
+                        items = acc.items ++ [ (mk w (acc.y - w.box_height / 2.0)) ];
+                      })
+                      {
+                        y = logicalHeight - bottomMargin;
+                        items = [ ];
+                      };
+                center = group "center" |> lib.map (w: mk w (logicalHeight / 2.0));
+              in
+              lib.listToAttrs (top.items ++ bottom.items ++ center);
+          in
+          kanshiOutputs |> lib.foldl' (acc: output: acc // (mkWidgetsForOutput output)) { };
       };
       plugins = {
         auto_update = "none";
