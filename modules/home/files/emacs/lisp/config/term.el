@@ -30,6 +30,11 @@
   :ensure nil
   :hook (after-init . ghostel-compile-global-mode))
 
+(use-package ghostel-org
+  :ensure nil
+  :after org
+  :demand t)
+
 (use-package consult-ghostel
   :if (locate-library "consult-ghostel")
   :hook (after-init . consult-ghostel-mode)
