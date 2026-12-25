@@ -2,7 +2,8 @@
   pkgs,
   config,
   ...
-}: {
+}:
+{
   home.packages = with pkgs; [
     # wayland & desktop
     wl-clipboard
@@ -19,6 +20,7 @@
     helvum
 
     # cli tools
+    nixfmt
     android-tools
     bc
     jq

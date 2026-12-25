@@ -3,13 +3,15 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.programs.git;
   gitBin = lib.getExe cfg.package;
   name = "Omar Mohamed";
   primaryEmail = "omarcoptan9@gmail.com";
   gpgKey = "FA9069B050A08336";
-in {
+in
+{
   programs.git = {
     enable = true;
 

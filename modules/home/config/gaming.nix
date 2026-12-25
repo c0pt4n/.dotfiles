@@ -2,7 +2,8 @@
   pkgs,
   config,
   ...
-}: {
+}:
+{
   # User gaming packages
   home.packages = with pkgs; [
     wineWow64Packages.stagingFull
@@ -11,8 +12,8 @@
 
     # Heroic with GStreamer and Vulkan extras (Single overridden package!)
     (heroic.override {
-      extraPkgs = pkgs:
-        with pkgs; [
+      extraPkgs =
+        pkgs: with pkgs; [
           gst_all_1.gstreamer
           gst_all_1.gst-plugins-base
           gst_all_1.gst-plugins-good
@@ -55,11 +56,11 @@
     exec = "steam -applaunch 244210 %u";
     icon = "steam_icon_244210";
     terminal = false;
-    categories = ["Game"];
-    mimeType = ["x-scheme-handler/acmanager"];
+    categories = [ "Game" ];
+    mimeType = [ "x-scheme-handler/acmanager" ];
   };
 
   xdg.mimeApps.defaultApplications = {
-    "x-scheme-handler/acmanager" = ["assetto-corsa.desktop"];
+    "x-scheme-handler/acmanager" = [ "assetto-corsa.desktop" ];
   };
 }

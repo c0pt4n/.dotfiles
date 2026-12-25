@@ -2,9 +2,11 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.programs.ghostty;
-in {
+in
+{
   programs.ghostty = {
     enable = true;
     systemd.enable = true;
@@ -31,5 +33,5 @@ in {
 
   home.sessionVariables.TERMINAL = lib.getExe cfg.package;
 
-  xdg.terminal-exec.settings.default = ["com.mitchellh.ghostty.desktop"];
+  xdg.terminal-exec.settings.default = [ "com.mitchellh.ghostty.desktop" ];
 }

@@ -3,8 +3,9 @@
   lib,
   pkgs,
   ...
-}: {
-  home.packages = [pkgs.sqlite];
+}:
+{
+  home.packages = [ pkgs.sqlite ];
   programs.opencode = {
     enable = true;
     enableMcpIntegration = true;

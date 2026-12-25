@@ -3,10 +3,12 @@
   config,
   lib,
   ...
-}: let
+}:
+let
   cfg = config.programs.password-store;
   passDir = "${config.xdg.dataHome}/password-store";
-in {
+in
+{
   programs.password-store = {
     enable = true;
     package = pkgs.pass.withExtensions (exts: [
@@ -32,7 +34,7 @@ in {
           pkgs.wl-clipboard
           pkgs.libnotify
         ];
-        runtimeEnv = {inherit (cfg.settings) PASSWORD_STORE_DIR;};
+        runtimeEnv = { inherit (cfg.settings) PASSWORD_STORE_DIR; };
         text = ''
           pass_list() {
             find "$PASSWORD_STORE_DIR" \

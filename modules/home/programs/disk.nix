@@ -2,7 +2,8 @@
   pkgs,
   lib,
   ...
-}: {
+}:
+{
   services.udiskie = {
     enable = true;
     package = pkgs.udiskie;

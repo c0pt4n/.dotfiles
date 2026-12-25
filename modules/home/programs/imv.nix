@@ -3,7 +3,8 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.programs.imv;
   notifyBin = lib.getExe pkgs.libnotify;
   # using scripts because imv cannot parse long lines (sigh).
@@ -42,7 +43,8 @@
     ${notifyBin} -a imv "$imv_current_file deleted"
     ${lib.getExe' cfg.package "imv-msg"} "$imv_pid" close
   '';
-in {
+in
+{
   programs.imv = {
     enable = true;
     package = pkgs.imv;
@@ -114,6 +116,6 @@ in {
       "image/jpeg"
       "image/webp"
       "image/gif"
-    ] (_: ["imv.desktop"])
+    ] (_: [ "imv.desktop" ])
   );
 }

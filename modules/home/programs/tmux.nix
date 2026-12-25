@@ -3,10 +3,12 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.programs.tmux;
   tmuxBin = lib.getExe cfg.package;
-in {
+in
+{
   programs.tmux = {
     enable = true;
     baseIndex = 1;

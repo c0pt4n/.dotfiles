@@ -3,9 +3,10 @@
   pkgs,
   lib,
   config,
-  osConfig ? {},
+  osConfig ? { },
   ...
-}: let
+}:
+let
   cfg = config.programs.noctalia;
   plugins = cfg.settings.plugins.enabled;
   ppcBin = lib.getExe' pkgs.power-profiles-daemon "powerprofilesctl";
@@ -81,16 +82,19 @@
       };
     };
   };
-  mkWidgetsForOutput = output: let
-    dims = lib.splitString "x" output.mode;
-    physWidth = lib.toInt (lib.elemAt dims 0);
-    physHeight = lib.toInt (lib.elemAt dims 1);
-    scale = output.scale or 1.0;
-    logicalWidth = physWidth / scale;
-    logicalHeight = physHeight / scale;
-  in
+  mkWidgetsForOutput =
+    output:
+    let
+      dims = lib.splitString "x" output.mode;
+      physWidth = lib.toInt (lib.elemAt dims 0);
+      physHeight = lib.toInt (lib.elemAt dims 1);
+      scale = output.scale or 1.0;
+      logicalWidth = physWidth / scale;
+      logicalHeight = physHeight / scale;
+    in
     lib.mapAttrs' (
-      name: widget: let
+      name: widget:
+      let
         widgetDef =
           lib.removeAttrs widget [
             "fx"
@@ -102,10 +106,10 @@
             cy = logicalHeight * widget.fy;
           };
       in
-        lib.nameValuePair "${name}@${output.criteria}" widgetDef
-    )
-    widgetTemplates;
-in {
+      lib.nameValuePair "${name}@${output.criteria}" widgetDef
+    ) widgetTemplates;
+in
+{
   imports = [
     inputs.noctalia.homeModules.default
   ];
@@ -239,15 +243,37 @@ in {
         directory = "${config.xdg.userDirs.pictures}/wallpapers";
       };
       keybinds = {
-        up = ["Up" "Ctrl+k"];
-        down = ["Down" "Ctrl+j"];
-        left = ["Left" "Ctrl+h"];
-        right = ["Right" "Ctrl+l"];
-        tab_next = ["Tab" "Ctrl+n"];
-        tab_previous = ["Shift+ISO_Left_Tab" "Ctrl+p"];
-        copy = ["Ctrl+Shift+c"];
-        save = ["Ctrl+Shift+s"];
-        cancel = ["Escape" "Ctrl+c" "Ctrl+g"];
+        up = [
+          "Up"
+          "Ctrl+k"
+        ];
+        down = [
+          "Down"
+          "Ctrl+j"
+        ];
+        left = [
+          "Left"
+          "Ctrl+h"
+        ];
+        right = [
+          "Right"
+          "Ctrl+l"
+        ];
+        tab_next = [
+          "Tab"
+          "Ctrl+n"
+        ];
+        tab_previous = [
+          "Shift+ISO_Left_Tab"
+          "Ctrl+p"
+        ];
+        copy = [ "Ctrl+Shift+c" ];
+        save = [ "Ctrl+Shift+s" ];
+        cancel = [
+          "Escape"
+          "Ctrl+c"
+          "Ctrl+g"
+        ];
       };
       idle = {
         pre_action_fade_seconds = 10;
@@ -375,7 +401,7 @@ in {
           major_interval = 4;
           visible = true;
         };
-        widget = lib.foldl' (acc: output: acc // (mkWidgetsForOutput output)) {} kanshiOutputs;
+        widget = lib.foldl' (acc: output: acc // (mkWidgetsForOutput output)) { } kanshiOutputs;
       };
       plugins = {
         auto_update = "none";
@@ -393,13 +419,12 @@ in {
             name = "community";
           }
         ];
-        enabled =
-          [
-            "noctalia/bongocat"
-            "noctalia/screen_recorder"
-            "oldirtty/color_picker"
-          ]
-          ++ lib.optional osConfig.programs.niri.enable "whyoolw/sharednd";
+        enabled = [
+          "noctalia/bongocat"
+          "noctalia/screen_recorder"
+          "oldirtty/color_picker"
+        ]
+        ++ lib.optional osConfig.programs.niri.enable "whyoolw/sharednd";
       };
       plugin_settings = {
         "noctalia/screen_recorder" = {
@@ -416,7 +441,7 @@ in {
 
   wayland.windowManager = {
     mango.settings = lib.mkIf (cfg.enable && config.wayland.windowManager.mango.enable) {
-      exec_once = ["${cfg.package}/bin/noctalia"];
+      exec_once = [ "${cfg.package}/bin/noctalia" ];
     };
 
     niri.extraConfig = lib.mkIf (cfg.enable && config.wayland.windowManager.niri.enable) ''

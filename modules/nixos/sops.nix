@@ -3,10 +3,12 @@
   inputs,
   custom,
   ...
-}: let
+}:
+let
   secretsDir = ../../secrets;
-in {
-  imports = [inputs.sops-nix.nixosModules.sops];
+in
+{
+  imports = [ inputs.sops-nix.nixosModules.sops ];
 
   environment.systemPackages = with pkgs; [
     age

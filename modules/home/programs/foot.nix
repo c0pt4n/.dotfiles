@@ -2,9 +2,11 @@
   config,
   lib,
   ...
-}: let
+}:
+let
   cfg = config.programs.foot;
-in {
+in
+{
   programs.foot = {
     enable = true;
     server = {
@@ -47,14 +49,16 @@ in {
   };
 
   home.sessionVariables.TERMINAL = lib.mkDefault (
-    if cfg.server.enable
-    then lib.getExe' cfg.package "footclient"
-    else lib.getExe' cfg.package "foot"
+    if cfg.server.enable then lib.getExe' cfg.package "footclient" else lib.getExe' cfg.package "foot"
   );
 
   xdg.terminal-exec.settings.default = lib.mkIf cfg.enable (
-    if cfg.server.enable
-    then ["footclient.desktop" "foot.desktop"]
-    else ["foot.desktop"]
+    if cfg.server.enable then
+      [
+        "footclient.desktop"
+        "foot.desktop"
+      ]
+    else
+      [ "foot.desktop" ]
   );
 }

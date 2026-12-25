@@ -45,40 +45,46 @@
     };
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    home-manager,
-    disko,
-    ...
-  } @ inputs: let
-    mkSystem = {
-      host,
-      user,
-    }:
-      nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs;
-          custom = {
-            systemInfo = {
-              inherit host user;
-              stateVersion = "26.11";
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      disko,
+      ...
+    }@inputs:
+    let
+      mkSystem =
+        {
+          host,
+          user,
+        }:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit inputs;
+            custom = {
+              systemInfo = {
+                inherit host user;
+                stateVersion = "26.11";
+              };
             };
           };
+          modules = [
+            disko.nixosModules.disko
+            home-manager.nixosModules.home-manager
+            ./modules
+            ./hosts/${host}
+          ];
         };
-        modules = [
-          disko.nixosModules.disko
-          home-manager.nixosModules.home-manager
-          ./modules
-          ./hosts/${host}
-        ];
-      };
-  in {
-    nixosConfigurations = {
-      kraken = mkSystem {
-        host = "kraken";
-        user = "omar";
+    in
+    {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+
+      nixosConfigurations = {
+        kraken = mkSystem {
+          host = "kraken";
+          user = "omar";
+        };
       };
     };
-  };
 }
