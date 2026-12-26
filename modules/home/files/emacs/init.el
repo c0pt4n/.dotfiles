@@ -47,6 +47,7 @@
 (save-place-mode 1)
 (column-number-mode 1)
 (global-auto-revert-mode 1)
+(editorconfig-mode 1)
 (when (fboundp 'fringe-mode)
   (set-fringe-mode 10))
 (blink-cursor-mode -1)
