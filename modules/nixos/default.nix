@@ -32,6 +32,7 @@
       ];
       use-xdg-base-directories = true;
       auto-optimise-store = true;
+      keep-outputs = true;
       extra-substituters = [
         "https://noctalia.cachix.org"
         "https://nix-community.cachix.org"
