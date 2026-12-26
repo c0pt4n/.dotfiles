@@ -97,7 +97,6 @@
     "f r"   '(consult-recent-file :wk "Recent")
     "f d"   '(consult-fd :wk "fd")
     "f g"   '(consult-ripgrep :wk "Ripgrep")
-    "f t"   '((lambda () (interactive) (find-file (expand-file-name "inbox.org" org-directory))) :wk "Todo")
     "b d"   '(flymake-show-buffer-diagnostics :wk "Show Diagnostics (flymake)")
     "a"     '(:ignore t :wk "LSP/Flymake")
     "a f"   '(lsp-ui-doc-glance :wk "Doc Glance (lsp)")
