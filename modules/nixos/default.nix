@@ -4,6 +4,7 @@
     ./documentation.nix
     ./gaming.nix
     ./locale.nix
+    ./nix-index.nix
     ./packages.nix
     ./services.nix
     ./sops.nix
