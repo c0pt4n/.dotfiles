@@ -7,6 +7,7 @@
     ./burpsuite.nix
     ./chromium.nix
     ./delta.nix
+    ./direnv.nix
     ./documentation.nix
     ./disk.nix
     ./emacs.nix
