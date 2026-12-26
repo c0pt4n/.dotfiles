@@ -6,7 +6,22 @@
   (org-mode . display-line-numbers-mode)
   (org-mode . org-indent-mode)
   :init
-  (setq org-directory "~/docs/notes/org")
+  (setq org-directory "~/src/notes")
+  (setq org-agenda-files (list (expand-file-name "agenda.org" org-directory))
+        org-log-done 'time
+        org-refile-targets '((org-agenda-files :maxlevel . 3))
+        org-refile-use-outline-path 'file
+        org-outline-path-complete-in-steps nil
+        org-capture-templates
+        `(("t" "Task" entry
+            (file+headline ,(expand-file-name "agenda.org" org-directory) "Tasks")
+            "* TODO %?\n  %a")
+           ("n" "Note" entry
+            (file+headline ,(expand-file-name "notes.org" org-directory) "Notes")
+            "* %?\n  %U")
+           ("l" "Link" entry
+            (file+headline ,(expand-file-name "notes.org" org-directory) "Links")
+            "* %? :link:\n  %U\n  %a")))
   :config
   (setq org-edit-src-content-indentation 0
         org-hide-leading-stars           t
@@ -29,7 +44,9 @@
 (use-package org-modern
   :hook (org-mode . org-modern-mode)
   :init
-  (setq org-modern-star '("●" "○" "◆" "◇" "▸")))
+  (setopt
+   org-modern-star 'replace
+   org-modern-replace-stars '("●" "○" "◆" "◇" "▸")))
 
 (use-package org-appear
   :hook (org-mode . org-appear-mode)
@@ -85,11 +102,11 @@
 
 (use-package org-download
   :after org
-  :hook ((dired-mode . org-download-enable))
+  :hook ((org-mode . org-download-enable))
   :config
-  (setq-default org-download-image-dir (expand-file-name "attachments" org-directory))
-  (setq org-download-heading-lvl nil
-        org-download-timestamp "%Y%m%d-%H%M%S_"))
+  (setopt org-download-heading-lvl nil
+          org-download-timestamp "%Y%m%d-%H%M%S_"
+          org-download-image-dir (expand-file-name "attachments" org-directory)))
 
 ;; The :hook above sits inside :after org, so it does not run until org
 ;; loads.  Dired integration has to be in place at init.

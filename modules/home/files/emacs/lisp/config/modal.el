@@ -172,12 +172,15 @@
     "o t"   '(term-scratch :wk "Scratch Terminal")
     "o T"   '(ghostel :wk "Terminal")
     "o d"   '(dirvish :wk "Dirvish")
+    "o a"   '(org-agenda :wk "Agenda")
     "o p"   '(pass :wk "Pass")
     "o f"   '(elfeed :wk "Elfeed")
     "K"     '(consult-yank-from-kill-ring :wk "Yank")
     "C"     '(org-capture :wk "Org Capture")
     "n r i" '(org-roam-capture :wk "Org Roam Capture")
     "n r f" '(org-roam-node-find :wk "Org Roam Find")
+    "n r l" '(org-roam-node-insert :wk "Insert Link")
+    "n r b" '(org-roam-buffer-toggle :wk "Backlinks")
     "n j"   '(org-roam-dailies-capture-today :wk "Org Roam Daily"))
 
   (general-define-key
