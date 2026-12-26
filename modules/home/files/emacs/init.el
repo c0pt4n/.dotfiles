@@ -151,6 +151,11 @@
 				 recentf-list))
 	(add-to-list 'savehist-additional-variables var)))
 
+(use-package envrc
+  :hook (after-init . envrc-global-mode)
+  :bind (:map envrc-mode-map
+          ("C-c e" . envrc-command-map)))
+
 (add-hook 'after-save-hook
           #'executable-make-buffer-file-executable-if-script-p)
 
