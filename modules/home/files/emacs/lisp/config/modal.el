@@ -99,6 +99,12 @@
     "f g"   '(consult-ripgrep :wk "Ripgrep")
     "f t"   '((lambda () (interactive) (find-file (expand-file-name "inbox.org" org-directory))) :wk "Todo")
     "b d"   '(flymake-show-buffer-diagnostics :wk "Show Diagnostics (flymake)")
+    "a"     '(:ignore t :wk "LSP/Flymake")
+    "a f"   '(lsp-ui-doc-glance :wk "Doc Glance (lsp)")
+    "a c"   '(lsp-ui-sideline-apply-code-actions :wk "Code Actions (lsp)")
+    "a r"   '(flymake-start :wk "Refresh Diagnostics (flymake)")
+    "a L"   '(flymake-show-project-diagnostics :wk "Show Project Diagnostics (flymake)")
+    "a l"   '(flymake-show-buffer-diagnostics :wk "Show Buffer Diagnostics (flymake)")
     "a k"   '(flymake-goto-next-error :wk "Next Error (flymake)")
     "a j"   '(flymake-goto-prev-error :wk "Previous Error (flymake)")
     "w"     '(:ignore t :wk "Window")
@@ -146,7 +152,7 @@
     "b i"   '(ibuffer :wk "Ibuffer")
     "b r"   '(revert-buffer :wk "Revert Buffer")
     "b f"   '(apheleia-format-buffer :wk "Format Buffer")
-    "b F"   '(eglot-format-buffer :wk "Format Buffer (eglot)")
+    "b F"   '(lsp-format-buffer :wk "Format Buffer (lsp)")
     "h"     '(:ignore t :wk "Help")
     "h b"   '(describe-bindings :wk "Describe bindings")
     "h v"   '(describe-variable :wk "Describe variable")
@@ -183,6 +189,9 @@
   (general-define-key
    :states 'normal
    "g l" '(consult-line :wk "Go to Line")
+   "g d" '(lsp-find-definition :wk "Go to Definition (lsp)")
+   "g r" '(lsp-find-references :wk "Go to References (lsp)")
+   "g i" '(lsp-find-implementation :wk "Go to Implementation (lsp)")
    "g t" '(next-buffer :wk "Next Buffer")
    "g T" '(previous-buffer :wk "Previous Buffer"))
 

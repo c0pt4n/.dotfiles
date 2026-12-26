@@ -30,6 +30,10 @@
 (when (file-exists-p custom-file)
   (load custom-file))
 
+(dolist (dir (list user-emacs-directory "~/src/"))
+  (add-to-list 'trusted-content
+               (abbreviate-file-name (file-name-as-directory (file-truename dir)))))
+
 (dolist (hook '(prog-mode-hook text-mode-hook conf-mode-hook))
   (add-hook hook #'display-line-numbers-mode))
 

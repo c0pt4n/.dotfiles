@@ -77,8 +77,23 @@
   (with-eval-after-load 'evil
     (keymap-set evil-insert-state-map "C-SPC" 'completion-at-point)))
 
+(use-package dabbrev
+  :ensure nil
+  :init
+  (setopt dabbrev-check-other-buffers 'maybe)
+  :config
+  (dolist (rx '("^ "
+                "^\\*[^*]+\\*$"
+                "\\.\\(?:elc\\|o\\|so\\|pyc\\|class\\|jar\\)\\'"))
+    (add-to-list 'dabbrev-ignored-buffer-regexps rx))
+  (dolist (m '(messages-buffer-mode compilation-mode
+               help-mode doc-view-mode image-mode))
+    (add-to-list 'dabbrev-ignored-buffer-modes m)))
+
 (use-package cape
   :demand t
+  :custom
+  (lsp-completion-provider :capf)
   :config
   (setopt cape-dabbrev-check-other-buffers nil)
   (add-hook 'completion-at-point-functions #'cape-history 10)

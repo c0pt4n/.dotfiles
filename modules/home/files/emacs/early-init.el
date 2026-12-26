@@ -1,6 +1,7 @@
 ;;; -*- lexical-binding: t; -*-
 
 (setq package-enable-at-startup nil)
+(setenv "LSP_USE_PLISTS" "true")
 (setopt inhibit-startup-screen t
         initial-scratch-message nil
         frame-inhibit-implied-resize t
