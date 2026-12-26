@@ -13,6 +13,14 @@
 
   services.udisks2.enable = true;
 
+  services.earlyoom = {
+    enable = true;
+    freeSwapThreshold = 100;
+    freeSwapKillThreshold = 100;
+    freeMemThreshold = 5;
+    freeMemKillThreshold = 2;
+  };
+
   services.gvfs.enable = true;
 
   services.pipewire = {
