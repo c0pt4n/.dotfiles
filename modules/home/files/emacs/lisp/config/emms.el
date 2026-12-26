@@ -38,18 +38,21 @@
   (advice-add 'emms-stop :after #'emms-player-mpd-clear))
 
 (defun my/update-emms-from-mpd ()
-  "Update EMMS cache from MPD and refresh the browser if it is open."
+  "Drop the EMMS cache, rebuild it from MPD, and refresh the browser."
   (interactive)
   (require 'emms)
-  (message "Updating EMMS cache from MPD...")
+  (require 'emms-player-mpd)
   (emms-player-mpd-connect)
+  (message "Updating EMMS cache from MPD...")
+  (clrhash emms-cache-db)
   (emms-cache-set-from-mpd-all)
   ;; The cache dump is asynchronous; queue a ping behind it so the refresh
-  ;; runs only after every track has been applied to the cache.
+  ;; runs only after every track has been applied.
   (emms-player-mpd-send
    "ping" nil
    (lambda (_closure _response)
-     (message "EMMS cache updated.")
+     (emms-cache-save)
+     (message "EMMS cache rebuilt: %d tracks" (hash-table-count emms-cache-db))
      (when-let* ((buffer (emms-browser-get-buffer)))
        (save-window-excursion
          (with-current-buffer buffer
